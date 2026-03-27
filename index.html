@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Générateur multiple</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; padding: 20px; }
+        input { padding: 5px; width: 60px; }
+        #resultat { font-size: 1.2rem; margin-top: 20px; color: #333; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Générateur de nombres aléatoires</h1>
+    
+    <input type="number" id="min" placeholder="Min">
+    <input type="number" id="max" placeholder="Max">
+    <input type="number" id="count" placeholder="Qté">
+    <button id="generer">Générer</button>
+    
+    <div id="resultat"></div>
+
+    <script>
+        const minInput = document.getElementById('min');
+        const maxInput = document.getElementById('max');
+        const countInput = document.getElementById('count');
+        const genererButton = document.getElementById('generer');
+        const resultatDiv = document.getElementById('resultat');
+
+        genererButton.addEventListener('click', () => {
+            // Regex : vérifie si la chaîne contient uniquement des chiffres
+            const numRegex = /^\d+$/; 
+            
+            try {
+                const valMin = minInput.value;
+                const valMax = maxInput.value;
+                const valCount = countInput.value;
+
+                // Validation par Regex
+                if (!numRegex.test(valMin) || !numRegex.test(valMax) || !numRegex.test(valCount)) {
+                    throw new Error('Veuillez entrer uniquement des nombres entiers positifs.');
+                }
+
+                const min = parseInt(valMin);
+                const max = parseInt(valMax);
+                const count = parseInt(valCount);
+
+                if (min >= max) {
+                    throw new Error('Le minimum doit être inférieur au maximum.');
+                }
+
+                let nombres = [];
+                for (let i = 0; i < count; i++) {
+                    const random = Math.floor(Math.random() * (max - min + 1)) + min;
+                    nombres.push(random);
+                }
+
+                resultatDiv.innerHTML = `Nombres générés : <strong>${nombres.join(', ')}</strong>`;
+            } catch(error) {
+                resultatDiv.innerHTML = `<span class="error">Erreur : ${error.message}</span>`;
+            }
+        });
+    </script>
+</body>
+</html>
